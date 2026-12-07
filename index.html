@@ -17,7 +17,7 @@
 <body>
 <div id="app"></div>
 <audio id="adhan" preload="none" src="adhan.mp3"></audio>
-<script>window.__V = 'c782c331';</script>
+<script>window.__V = '218b673a';</script>
 <script src="prayer.js"></script>
 <script src="adhkar.js"></script>
 <script src="asma.js"></script>
@@ -38,6 +38,11 @@
     check();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
     if ('serviceWorker' in navigator) {
+        var hadCtl = !!navigator.serviceWorker.controller;
+        var reloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (hadCtl && !reloaded) { reloaded = true; location.reload(); }
+        });
         window.addEventListener('load', function () {
             navigator.serviceWorker.register('sw.js').catch(function () {});
         });
