@@ -69,7 +69,7 @@
             sunrise: at(angleHours(SUN_ANGLE, decl, noon, true)),
             dhuhr: at(noon),
             asr: at(angleHours(asrAngle, decl, noon, false)),
-            maghrib: at(angleHours(SUN_ANGLE, decl, noon, false)),
+            maghrib: at(angleHours(SUN_ANGLE, decl, noon, false)) + 60000,
             isha: at(angleHours(ISHA_ANGLE, decl, noon, false))
         };
     }
