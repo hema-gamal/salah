@@ -284,6 +284,8 @@
             '<svg viewBox="0 0 24 24"><path d="M12 6.6C10.4 5 8.4 4.4 5 4.4v13.2c3.4 0 5.4.6 7 2.2 1.6-1.6 3.6-2.2 7-2.2V4.4c-3.4 0-5.4.6-7 2.2z"/><path d="M12 6.6v13.2"/></svg><span>القرآن</span></button>' +
             '<button class="' + cls('qibla') + '" data-act="tab" data-tab="qibla">' +
             '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.4 5.6-5.6 2.4 2.4-5.6z"/></svg><span>القبلة</span></button>' +
+            '<button class="' + cls('zakat') + '" data-act="tab" data-tab="zakat">' +
+            '<svg viewBox="0 0 24 24"><rect x="3.2" y="6.4" width="17.6" height="11.6" rx="3"/><path d="M15.6 12.2h3"/><path d="M3.2 9.6h17.6"/></svg><span>الزكاة</span></button>' +
             '<button class="' + cls('progress') + '" data-act="tab" data-tab="progress">' +
             '<svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>التقدم</span></button>' +
             '</nav>';
@@ -313,6 +315,7 @@
         else if (state.tab === 'quran') body = quranHTML();
         else if (state.tab === 'adhkar') body = top('الأذكار', cairoDate()) + FEAT.adhkarView(state.aseg);
         else if (state.tab === 'qibla') body = top('القبلة', cairoDate()) + FEAT.qiblaView();
+        else if (state.tab === 'zakat') body = top('الزكاة', cairoDate()) + FEAT.zakatView();
         else body = progressHTML();
         app.innerHTML = '<div class="page">' + body + '</div>' + tabbarHTML();
         if (state.tab === 'qibla') FEAT.autoStart();

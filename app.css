@@ -258,8 +258,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .qbtn { margin-top: 16px; }
 
 /* ---------- adhkar ---------- */
-.segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--raised); padding: 4px; border-radius: 14px; margin-bottom: 12px; }
-.seg { font-size: 13px; font-weight: 600; color: var(--ink2); padding: 8px 0; border-radius: 11px; }
+.segs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: var(--raised); padding: 4px; border-radius: 14px; margin-bottom: 12px; }
+.seg { font-size: 12px; font-weight: 600; color: var(--ink2); padding: 8px 0; border-radius: 11px; }
 .seg.on { background: var(--card); color: var(--accent); box-shadow: 0 1px 3px rgba(40, 40, 20, 0.1); }
 @media (prefers-color-scheme: dark) { .seg.on { background: var(--accent-soft); color: var(--accent); box-shadow: none; } }
 .adh-hd { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; font-size: 12px; color: var(--ink3); }
@@ -287,3 +287,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     .chip.on { color: #10130b; }
     .tas-btn { background: linear-gradient(158deg, #26301a 0%, #171c0f 100%); border: 1px solid rgba(169, 201, 119, 0.22); }
 }
+
+/* ---------- asma ---------- */
+.nm-list { padding: 4px 16px; }
+.nm { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.nm:last-child { border-bottom: 0; }
+.nm-n { font-size: 16px; font-weight: 700; color: var(--gold); }
+.nm-m { font-size: 12px; color: var(--ink2); line-height: 1.7; margin-top: 3px; }
+
+/* ---------- zakat ---------- */
+.zk { padding: 6px 16px; }
+.zk-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.zk-row:last-child { border-bottom: 0; }
+.zk-l { font-size: 15px; font-weight: 500; flex: 0 0 auto; min-width: 42px; }
+.zk-i { flex: 1 1 auto; min-width: 0; text-align: end; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: var(--raised); border: 1px solid transparent; border-radius: 12px; padding: 9px 12px; outline: none; }
+.zk-i:focus { border-color: var(--accent); background: var(--card); }
+.zk-out { padding: 14px 16px; }
+.zk-line { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; color: var(--ink2); padding: 4px 0; }
+.zk-line b { font-weight: 700; color: var(--ink); font-size: 16px; }
+.zk-big b { font-size: 26px; color: var(--gold); }
+.zk-note { font-size: 11px; color: var(--ink3); line-height: 1.8; padding: 0 6px 14px; text-align: center; }

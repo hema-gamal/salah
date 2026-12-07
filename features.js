@@ -4,6 +4,7 @@
 
     var ADH_KEY = 'slh.adhkar.v1';
     var TAS_KEY = 'slh.tasbih.v1';
+    var ZK_KEY = 'slh.zakat.v1';
     var QIB_KEY = 'slh.qibla.v1';
     var KAABA = { lat: 21.4225, lng: 39.8262 };
     var D = Math.PI / 180;
@@ -164,7 +165,7 @@
     function autoStart() { if (qb.granted && !qb.on) attach(); }
 
     /* ---------------- الأذكار ---------------- */
-    var SEGS = [['morning', 'الصباح'], ['evening', 'المساء'], ['sleep', 'النوم'], ['tasbih', 'التسبيح']];
+    var SEGS = [['morning', 'الصباح'], ['evening', 'المساء'], ['sleep', 'النوم'], ['tasbih', 'التسبيح'], ['asma', 'الأسماء']];
     var curSeg = 'morning';
 
     function todayKey() { return Prayer.key(Date.now()); }
@@ -202,6 +203,7 @@
         curSeg = seg;
         var h = segsHTML(seg);
         if (seg === 'tasbih') return h + tasbihView();
+        if (seg === 'asma') return h + asmaView();
         var list = items(seg), st = adh(), d = st[seg], n = doneCount(seg, list, st);
         h += '<div class="adh-hd"><span id="adhn">' + ar(n) + '/' + ar(list.length) + '</span>' +
             '<button class="mini" data-act="areset">تصفير</button></div>';
@@ -297,6 +299,72 @@
         return false;
     }
 
+    /* ---------------- أسماء الله الحسنى ---------------- */
+    function asmaView() {
+        var A = window.ASMA || [], rows = '';
+        for (var i = 0; i < A.length; i++) {
+            rows += '<div class="nm"><div class="nm-n">' + A[i].n + '</div><div class="nm-m">' + A[i].m + '</div></div>';
+        }
+        return '<div class="card nm-list">' + rows + '</div>' +
+            '<div class="src">' + ((window.ASMA_SRC) || '') + '</div>';
+    }
+
+    /* ---------------- حاسبة الزكاة ---------------- */
+    var ZK = [['cash', 'نقد'], ['gold', 'ذهب'], ['silver', 'فضة'], ['stocks', 'أسهم']];
+
+    function zakatState() {
+        var s = load(ZK_KEY, null);
+        if (!s || typeof s !== 'object') s = {};
+        return s;
+    }
+    function zakatTotal(s) {
+        var t = 0;
+        for (var i = 0; i < ZK.length; i++) {
+            var v = parseFloat(s[ZK[i][0]]);
+            if (isFinite(v) && v > 0) t += v;
+        }
+        return t;
+    }
+    function money(n) {
+        if (!isFinite(n) || n <= 0) return '0';
+        return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+    function zakatView() {
+        var s = zakatState(), rows = '';
+        for (var i = 0; i < ZK.length; i++) {
+            var k = ZK[i][0];
+            rows += '<div class="zk-row"><label class="zk-l" for="zk-' + k + '">' + ZK[i][1] + '</label>' +
+                '<input class="zk-i t" id="zk-' + k + '" data-k="' + k + '" type="text" inputmode="decimal" autocomplete="off" value="' + (s[k] || '') + '"></div>';
+        }
+        var t = zakatTotal(s);
+        return '<div class="card zk">' + rows + '</div>' +
+            '<div class="card zk-out">' +
+            '<div class="zk-line"><span>الإجمالي</span><b class="t" id="zkt">' + money(t) + '</b></div>' +
+            '<div class="zk-line zk-big"><span>الزكاة 2.5%</span><b class="t" id="zkz">' + money(t * 0.025) + '</b></div>' +
+            '</div>' +
+            '<div class="zk-note">النصاب 85 جرام ذهب أو 595 جرام فضة، وتُخرج 2.5% بعد مرور الحول.</div>';
+    }
+
+    function zakatInput(el) {
+        var k = el.getAttribute('data-k');
+        var v = el.value.replace(/[^\d.]/g, '');
+        var parts = v.split('.');
+        if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
+        if (v !== el.value) el.value = v;
+        var s = zakatState();
+        s[k] = v;
+        save(ZK_KEY, s);
+        var t = zakatTotal(s);
+        var a = document.getElementById('zkt'), b = document.getElementById('zkz');
+        if (a) a.textContent = money(t);
+        if (b) b.textContent = money(t * 0.025);
+    }
+
+    document.addEventListener('input', function (e) {
+        var el = e.target;
+        if (el && el.classList && el.classList.contains('zk-i')) zakatInput(el);
+    });
+
     window.FEAT = {
         hijri: hijri,
         strip: strip,
@@ -306,6 +374,7 @@
         qiblaOn: function () { return qb.on; },
         autoStart: autoStart,
         adhkarView: adhkarView,
+        zakatView: zakatView,
         action: action,
         qiblaGranted: function () { return qb.granted; },
         init: function (o) { if (o && typeof o.render === 'function') api.render = o.render; }
