@@ -333,16 +333,20 @@
         var s = zakatState(), rows = '';
         for (var i = 0; i < ZK.length; i++) {
             var k = ZK[i][0];
-            rows += '<div class="zk-row"><label class="zk-l" for="zk-' + k + '">' + ZK[i][1] + '</label>' +
+            rows += '<div class="zk-row' + (k === 'stocks' ? ' zk-row-last' : '') + '"><label class="zk-l" for="zk-' + k + '">' + ZK[i][1] + '</label>' +
                 '<input class="zk-i t" id="zk-' + k + '" data-k="' + k + '" type="text" inputmode="decimal" autocomplete="off" value="' + (s[k] || '') + '"></div>';
+            if (k === 'stocks') {
+                rows += '<div class="zk-hint">أسهم للتجارة بتُزكّى بقيمتها، وأسهم للاستثمار بتُزكّى بأرباحها.</div>';
+            }
         }
         var t = zakatTotal(s);
         return '<div class="card zk">' + rows + '</div>' +
             '<div class="card zk-out">' +
             '<div class="zk-line"><span>الإجمالي</span><b class="t" id="zkt">' + money(t) + '</b></div>' +
-            '<div class="zk-line zk-big"><span>الزكاة 2.5%</span><b class="t" id="zkz">' + money(t * 0.025) + '</b></div>' +
+            '<div class="zk-line zk-big"><span>تقدير 2.5٪</span><b class="t" id="zkz">' + money(t * 0.025) + '</b></div>' +
             '</div>' +
-            '<div class="zk-note">النصاب 85 جرام ذهب أو 595 جرام فضة، وتُخرج 2.5% بعد مرور الحول.</div>';
+            '<div class="zk-note">ده تقدير على المبالغ اللي تدخلها. اكتب بس المبالغ اللي متأكد إنها خاضعة للزكاة، وراجع النصاب والحول لوحدهم.</div>' +
+            '<div class="zk-note zk-info">للعلم: النصاب 85 جرام ذهب أو 595 جرام فضة، وتُخرج 2.5% بعد مرور الحول.</div>';
     }
 
     function zakatInput(el) {
