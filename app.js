@@ -12,7 +12,6 @@
     var ORDER = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
     var EXTRA = ['qiyam', 'sadaqa'];
     var LIST = ORDER.concat(EXTRA);
-    var TIMES = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
     var BISM = '';
     var FS_STEPS = [21, 24, 27, 30, 34, 38, 43];
@@ -142,12 +141,14 @@
 
     /* ---------------- views ---------------- */
     var app = document.getElementById('app');
-    var state = { tab: 'prayer', surah: null, jump: 0, fs: typeof ui.fs === 'number' ? ui.fs : 1 };
+    var state = { tab: 'prayer', surah: null, jump: 0, fs: typeof ui.fs === 'number' ? ui.fs : 1, aseg: 'morning' };
     var renderedNext = '';
     var renderedDay = '';
 
     function top(title, sub) {
-        return '<div class="top"><div class="brand">' + title + '</div><div class="date">' + (sub || '') + '</div></div>';
+        var hj = window.FEAT ? FEAT.hijri() : '';
+        return '<div class="top"><div class="brand">' + title + '</div><div class="date">' + (sub || '') +
+            (hj ? '<i class="hij">' + hj + '</i>' : '') + '</div></div>';
     }
 
     function prayerHTML() {
@@ -157,16 +158,6 @@
         var nx = Prayer.next(now);
         renderedNext = nx.name + '|' + nx.at;
         renderedDay = k;
-
-        var rows = '';
-        for (var i = 0; i < TIMES.length; i++) {
-            var key = TIMES[i], at = t[key];
-            var cls = 'prow';
-            if (key === 'sunrise') cls += ' sun';
-            if (at <= now) cls += ' past';
-            if (key === nx.name && Math.abs(at - nx.at) < 60000) cls += ' next';
-            rows += '<div class="' + cls + '"><div class="pn">' + NAMES[key] + '</div><div class="pt">' + timeHTML(at) + '</div></div>';
-        }
 
         var due = adhanDue(now);
         var prompt = '';
@@ -178,6 +169,7 @@
 
         var h = top('صلاتي', cairoDate());
         h += prompt;
+        h += '<div class="card stripc">' + FEAT.strip(t, now) + '</div>';
         h += '<div class="card nextcard">' +
             '<div class="nx-top"><span class="nx-lbl">الصلاة القادمة</span>' +
             '<button class="btn-adhan" data-act="adhan" data-main="1">' + (playing ? 'إيقاف' : 'أذان') + '</button></div>' +
@@ -185,7 +177,6 @@
             '<div class="nx-time">' + timeHTML(nx.at) + '</div></div>' +
             '<div class="nx-cd" id="cd"><i>باقي</i>' + dur(nx.at - now) + '</div>' +
             '</div>';
-        h += '<div class="card">' + rows + '</div>';
         h += checksHTML(k);
         return h;
     }
@@ -287,15 +278,21 @@
         return '<nav class="tabbar">' +
             '<button class="' + cls('prayer') + '" data-act="tab" data-tab="prayer">' +
             '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span>الصلاة</span></button>' +
+            '<button class="' + cls('adhkar') + '" data-act="tab" data-tab="adhkar">' +
+            '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.2" cy="8.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.2" cy="15.8" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="5.8" cy="15.8" r="1.5" fill="currentColor" stroke="none"/><circle cx="5.8" cy="8.2" r="1.5" fill="currentColor" stroke="none"/></svg><span>الأذكار</span></button>' +
             '<button class="' + cls('quran') + '" data-act="tab" data-tab="quran">' +
             '<svg viewBox="0 0 24 24"><path d="M12 6.6C10.4 5 8.4 4.4 5 4.4v13.2c3.4 0 5.4.6 7 2.2 1.6-1.6 3.6-2.2 7-2.2V4.4c-3.4 0-5.4.6-7 2.2z"/><path d="M12 6.6v13.2"/></svg><span>القرآن</span></button>' +
+            '<button class="' + cls('qibla') + '" data-act="tab" data-tab="qibla">' +
+            '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.4 5.6-5.6 2.4 2.4-5.6z"/></svg><span>القبلة</span></button>' +
             '<button class="' + cls('progress') + '" data-act="tab" data-tab="progress">' +
             '<svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>التقدم</span></button>' +
             '</nav>';
     }
 
-    function render() {
+    function render(keep, seg) {
+        if (seg) state.aseg = seg;
         if (state.surah && SURAHS) {
+            FEAT.stopQibla();
             app.innerHTML = '<div class="page rpage">' + readerHTML() + '</div>' + tabbarHTML();
             if (state.jump > 1) {
                 var el = document.getElementById('ay' + state.jump);
@@ -310,9 +307,17 @@
             state.jump = 0;
             return;
         }
-        var body = state.tab === 'prayer' ? prayerHTML() : (state.tab === 'quran' ? quranHTML() : progressHTML());
+        var y = keep ? window.pageYOffset : 0;
+        var body;
+        if (state.tab === 'prayer') body = prayerHTML();
+        else if (state.tab === 'quran') body = quranHTML();
+        else if (state.tab === 'adhkar') body = top('الأذكار', cairoDate()) + FEAT.adhkarView(state.aseg);
+        else if (state.tab === 'qibla') body = top('القبلة', cairoDate()) + FEAT.qiblaView();
+        else body = progressHTML();
         app.innerHTML = '<div class="page">' + body + '</div>' + tabbarHTML();
-        window.scrollTo(0, 0);
+        if (state.tab === 'qibla') FEAT.autoStart();
+        else FEAT.stopQibla();
+        if (keep) window.scrollTo(0, y); else window.scrollTo(0, 0);
     }
 
     /* ---------------- actions ---------------- */
@@ -372,6 +377,8 @@
             save(UI_KEY, ui);
             var body = document.querySelector('.qbody');
             if (body) body.style.setProperty('--qfs', FS_STEPS[state.fs] + 'px');
+        } else if (window.FEAT && FEAT.action(act, el)) {
+            return;
         } else if (act === 'ay') {
             var a = +el.getAttribute('data-a');
             var marks = document.querySelectorAll('.ay.mark');
@@ -423,6 +430,7 @@
         if (!document.hidden) render();
     });
 
+    FEAT.init({ render: render });
     render();
 
     if (state.tab === 'prayer') {

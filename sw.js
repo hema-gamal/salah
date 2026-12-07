@@ -1,4 +1,4 @@
-var V = '9172c9b6';
+var V = 'eb8dca84';
 var CACHE = 'slh-' + V;
 
 var CORE = [
@@ -6,6 +6,8 @@ var CORE = [
     'index.html',
     'app.css',
     'app.js',
+    'features.js',
+    'adhkar.js',
     'prayer.js',
     'manifest.webmanifest',
     'fonts/plex-arabic-normal-400.woff2',
