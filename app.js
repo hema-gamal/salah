@@ -298,6 +298,7 @@
                 if (el) {
                     var y = el.getBoundingClientRect().top + window.pageYOffset - 80;
                     window.scrollTo(0, Math.max(0, y));
+                    suppressSaveUntil = Date.now() + 1200;
                 }
             } else {
                 window.scrollTo(0, 0);
@@ -379,8 +380,9 @@
 
     /* ---------------- scroll position ---------------- */
     var scrollTimer = null;
+    var suppressSaveUntil = 0;
     window.addEventListener('scroll', function () {
-        if (!state.surah) return;
+        if (!state.surah || Date.now() < suppressSaveUntil) return;
         if (scrollTimer) return;
         scrollTimer = setTimeout(function () {
             scrollTimer = null;
