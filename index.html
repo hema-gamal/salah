@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>صلاتي</title>
+<meta name="theme-color" content="#47611f" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="صلاتي" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div id="app"></div>
+<audio id="adhan" preload="none" src="adhan.mp3"></audio>
+<script>window.__V = '307dad0a';</script>
+<script src="prayer.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+    function check() {
+        try {
+            fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+                if (j && j.v && j.v !== window.__V && sessionStorage.getItem('slh.upd') !== j.v) {
+                    sessionStorage.setItem('slh.upd', j.v);
+                    location.reload();
+                }
+            }).catch(function () {});
+        } catch (e) {}
+    }
+    check();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+    }
+})();
+</script>
+</body>
+</html>
