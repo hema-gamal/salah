@@ -79,6 +79,11 @@
         return ar(h > 0 ? h + ':' + p2(m) + ':' + p2(sec) : p2(m) + ':' + p2(sec));
     }
 
+    function timeHTML(ts) {
+        var x = Prayer.hhmm12(ts);
+        return '<span class="t">' + x.t + '</span><span class="ap">' + x.ap + '</span>';
+    }
+
     function adhanDue(now) {
         var t = Prayer.timesFor(now);
         for (var i = ORDER.length - 1; i >= 0; i--) {
@@ -160,7 +165,7 @@
             if (key === 'sunrise') cls += ' sun';
             if (at <= now) cls += ' past';
             if (key === nx.name && Math.abs(at - nx.at) < 60000) cls += ' next';
-            rows += '<div class="' + cls + '"><div class="pn">' + NAMES[key] + '</div><div class="pt t">' + Prayer.hhmm(at) + '</div></div>';
+            rows += '<div class="' + cls + '"><div class="pn">' + NAMES[key] + '</div><div class="pt">' + timeHTML(at) + '</div></div>';
         }
 
         var due = adhanDue(now);
@@ -174,10 +179,10 @@
         var h = top('صلاتي', cairoDate());
         h += prompt;
         h += '<div class="card nextcard">' +
-            '<button class="btn-adhan" data-act="adhan" data-main="1">' + (playing ? 'إيقاف' : 'أذان') + '</button>' +
-            '<div class="nx-lbl">الصلاة القادمة</div>' +
+            '<div class="nx-top"><span class="nx-lbl">الصلاة القادمة</span>' +
+            '<button class="btn-adhan" data-act="adhan" data-main="1">' + (playing ? 'إيقاف' : 'أذان') + '</button></div>' +
             '<div class="nx-row"><div class="nx-name">' + NAMES[nx.name] + '</div>' +
-            '<div class="nx-time t">' + Prayer.hhmm(nx.at) + '</div></div>' +
+            '<div class="nx-time">' + timeHTML(nx.at) + '</div></div>' +
             '<div class="nx-cd" id="cd"><i>باقي</i>' + dur(nx.at - now) + '</div>' +
             '</div>';
         h += '<div class="card">' + rows + '</div>';

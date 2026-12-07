@@ -87,6 +87,17 @@
     function hhmm(ts) {
         return fmtTime.format(new Date(ts));
     }
+
+    var fmt12 = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true });
+    function hhmm12(ts) {
+        var parts = fmt12.formatToParts(new Date(ts)), h = '', m = '', ap = '';
+        for (var i = 0; i < parts.length; i++) {
+            if (parts[i].type === 'hour') h = parts[i].value;
+            else if (parts[i].type === 'minute') m = parts[i].value;
+            else if (parts[i].type === 'dayPeriod') ap = parts[i].value;
+        }
+        return { t: h + ':' + m, ap: ap === 'AM' ? 'ص' : 'م' };
+    }
     function timesFor(ts) {
         var p = ymd(ts);
         return times(p.y, p.m, p.d);
@@ -106,7 +117,7 @@
     var Prayer = {
         LAT: LAT, LNG: LNG, TZ: TZ,
         times: times, timesFor: timesFor, next: next,
-        ymd: ymd, key: key, hhmm: hhmm
+        ymd: ymd, key: key, hhmm: hhmm, hhmm12: hhmm12
     };
 
     root.Prayer = Prayer;

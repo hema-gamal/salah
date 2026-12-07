@@ -88,14 +88,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .nx-lbl { font-size: 12px; opacity: 0.72; margin-bottom: 6px; }
 .nx-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+.nx-name { flex: 1 1 auto; }
+.nx-time { flex: 0 0 auto; white-space: nowrap; }
 .nx-name { font-size: 30px; font-weight: 700; line-height: 1.1; }
 .nx-time { font-size: 30px; font-weight: 600; color: var(--gold-bright); line-height: 1.1; }
+.ap { font-size: 0.62em; font-weight: 500; margin-inline-start: 4px; opacity: 0.9; }
 .nx-cd { font-size: 15px; margin-top: 10px; color: var(--gold-bright); position: relative; z-index: 1; }
 .nx-cd i { font-style: normal; opacity: 0.78; color: #f7f5e9; font-size: 13px; margin-inline-end: 7px; }
+.nx-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; position: relative; z-index: 2; }
+.nx-top .nx-lbl { margin-bottom: 0; }
 .btn-adhan {
-    position: absolute;
-    inset-inline-end: 16px;
-    top: 16px;
+    flex: 0 0 auto;
     border: 1px solid rgba(227, 192, 105, 0.55);
     color: var(--gold-bright);
     border-radius: 999px;
@@ -138,6 +141,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     transform: rotate(-45deg) translate(1px, -1px);
 }
 @media (prefers-color-scheme: dark) { .chk.on::after { border-color: #10130b; } }
+
+@media (prefers-color-scheme: dark) {
+    .nextcard {
+        background: linear-gradient(158deg, #26301a 0%, #171c0f 100%);
+        border: 1px solid rgba(169, 201, 119, 0.22);
+    }
+    .nextcard::after { background: radial-gradient(circle, rgba(227, 192, 105, 0.22) 0%, rgba(227, 192, 105, 0) 70%); }
+    .nx-lbl { color: #cfd6bd; opacity: 0.9; }
+    .nx-name { color: #f1f3e8; }
+    .nx-time { color: var(--gold-bright); }
+    .nx-cd { color: var(--gold-bright); }
+    .nx-cd i { color: #cfd6bd; }
+    .btn-adhan { border-color: rgba(227, 192, 105, 0.5); color: var(--gold-bright); }
+}
 
 /* ---------- adhan prompt ---------- */
 .prompt { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--gold-soft); border: 1px solid rgba(156, 122, 18, 0.28); box-shadow: none; }
