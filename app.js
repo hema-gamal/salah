@@ -17,8 +17,7 @@
     var BISM = '';
     var FS_STEPS = [21, 24, 27, 30, 34, 38, 43];
 
-    var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+    function ar(v) { return String(v); }
     function p2(n) { return (n < 10 ? '0' : '') + n; }
 
     function load(k, d) {
@@ -30,7 +29,7 @@
     var ui = load(UI_KEY, {});
 
     /* ---------------- dates ---------------- */
-    var fmtFull = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long' });
+    var fmtFull = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long' });
     function cairoDate() { return fmtFull.format(new Date()); }
     function dayKey(ts) { return Prayer.key(ts == null ? Date.now() : ts); }
     function addDays(key, delta) {
@@ -161,7 +160,7 @@
             if (key === 'sunrise') cls += ' sun';
             if (at <= now) cls += ' past';
             if (key === nx.name && Math.abs(at - nx.at) < 60000) cls += ' next';
-            rows += '<div class="' + cls + '"><div class="pn">' + NAMES[key] + '</div><div class="pt t">' + Prayer.hhmm(at).replace(/[0-9]/g, function (d) { return AR[+d]; }) + '</div></div>';
+            rows += '<div class="' + cls + '"><div class="pn">' + NAMES[key] + '</div><div class="pt t">' + Prayer.hhmm(at) + '</div></div>';
         }
 
         var due = adhanDue(now);
@@ -178,7 +177,7 @@
             '<button class="btn-adhan" data-act="adhan" data-main="1">' + (playing ? 'إيقاف' : 'أذان') + '</button>' +
             '<div class="nx-lbl">الصلاة القادمة</div>' +
             '<div class="nx-row"><div class="nx-name">' + NAMES[nx.name] + '</div>' +
-            '<div class="nx-time t">' + Prayer.hhmm(nx.at).replace(/[0-9]/g, function (d) { return AR[+d]; }) + '</div></div>' +
+            '<div class="nx-time t">' + Prayer.hhmm(nx.at) + '</div></div>' +
             '<div class="nx-cd" id="cd"><i>باقي</i>' + dur(nx.at - now) + '</div>' +
             '</div>';
         h += '<div class="card">' + rows + '</div>';
