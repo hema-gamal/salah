@@ -62,7 +62,7 @@
 
         var asrAngle = -darccot(ASR_FACTOR + dtan(Math.abs(LAT - decl)));
         var base = Date.UTC(y, m - 1, d);
-        function at(h) { return Math.round((base + h * 3600000) / 60000) * 60000; }
+        function at(h) { return base + h * 3600000; }
 
         return {
             fajr: at(angleHours(FAJR_ANGLE, decl, noon, true)),
